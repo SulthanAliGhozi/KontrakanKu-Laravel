@@ -1,0 +1,32 @@
+# KontrakanKu Secure Upload Directory Protection
+# Prevent execution of scripts (PHP, CGI, Python, Perl, Shell, etc.)
+
+# 1. Deny execution and access to all script extensions
+<FilesMatch "(?i)\.(php[0-9]?|phtml|phar|pl|py|cgi|sh|bash|exe|bat|cmd|js|vbs|shtml|htaccess|htpasswd)$">
+    Order Deny,Allow
+    Deny from all
+    Require all denied
+</FilesMatch>
+
+# 2. Disable PHP Engine if mod_php is active
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php8.c>
+    php_flag engine off
+</IfModule>
+
+# 3. Disable Script Execution and Directory Listing
+Options -ExecCGI -Indexes
+
+# 4. Remove handlers for scripts
+RemoveHandler .php .phtml .php3 .php4 .php5 .php7 .php8 .phar .cgi .pl .py .sh
+RemoveType .php .phtml .php3 .php4 .php5 .php7 .php8 .phar .cgi .pl .py .sh
+
+# 5. Enforce nosniff header
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+</IfModule>

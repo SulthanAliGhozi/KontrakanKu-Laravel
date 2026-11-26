@@ -1,0 +1,62 @@
+{
+  "name": "KontrakanKu — Manajemen Rumah & Keuangan",
+  "short_name": "KontrakanKu",
+  "description": "Aplikasi manajemen rumah kontrakan bersama, split bill QRIS, jadwal piket, dan keuangan pribadi.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#09090b",
+  "theme_color": "#18181b",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Split Bill & Kas",
+      "short_name": "Keuangan",
+      "description": "Buku kas bersama dan hitung patungan QRIS",
+      "url": "/finance",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Keuangan Pribadi",
+      "short_name": "Pribadi",
+      "description": "Catat pengeluaran dan pemasukan mandiri",
+      "url": "/personal-finance",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Giliran Belanja",
+      "short_name": "Belanja",
+      "description": "Cek giliran belanja kebutuhan kontrakan",
+      "url": "/needs",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Piket Rumah",
+      "short_name": "Piket",
+      "description": "Jadwal dan giliran kebersihan kontrakan",
+      "url": "/chores",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ],
+  "categories": ["finance", "utilities", "lifestyle"]
+}
